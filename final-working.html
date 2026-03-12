@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具合集平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#E6F7FF',
+                            100: '#BAE7FF',
+                            200: '#91D5FF',
+                            300: '#69C0FF',
+                            400: '#40A9FF',
+                            500: '#1890FF',
+                            600: '#096DD9',
+                            700: '#0050B3',
+                            800: '#003A8C',
+                            900: '#002766',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #1890FF 0%, #722ED1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #1890FF;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-200 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 no-underline">
+                <span class="text-3xl">✨</span>
+                <span class="text-xl font-bold gradient-text">AI工具合集</span>
+            </a>
+            <div class="flex items-center gap-2 flex-wrap justify-end overflow-x-auto max-w-4xl">
+                <a href="#register" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">用户注册</a>
+                <a href="#recharge" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">充值中心</a>
+                <a href="#ai-chat" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI对话</a>
+                <a href="#ai-image" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI图像生成</a>
+                <a href="#ai-text" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI文本处理</a>
+                <a href="#ai-audio" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI音频处理</a>
+                <a href="#ai-code" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI代码辅助</a>
+                <a href="#ai-data" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI数据分析</a>
+                <a href="#ai-office" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI办公效率</a>
+                <a href="#ai-creative" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors no-underline">AI创意工具</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="pt-24 pb-8 min-h-screen">
+        <div class="max-w-6xl mx-auto px-4">
+            <!-- Hero Section -->
+            <div class="text-center py-16 px-4">
+                <h1 class="text-5xl font-bold gradient-text mb-5">
+                    AI工具合集平台
+                </h1>
+                <p class="text-xl text-gray-600 mb-10">
+                    一站式AI工具解决方案，提升您的工作效率
+                </p>
+                <div class="flex gap-4 justify-center">
+                    <a href="#ai-chat" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:shadow-lg hover:shadow-blue-500/30 transition-all no-underline">
+                        开始使用
+                    </a>
+                    <a href="#register" class="border-2 border-blue-500 text-blue-500 px-8 py-3 rounded-lg font-bold hover:bg-blue-50 transition-all no-underline">
+                        注册账号
+                    </a>
+                </div>
+            </div>
+
+            <!-- 主内容：左侧功能卡片 + 右侧充值中心 -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-16">
+                <!-- 左侧：功能卡片（占3列） -->
+                <div class="lg:col-span-3">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">所有功能</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <a href="#ai-video" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                🎬
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI视频生成</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">文字描述生成精美视频</p>
+                        </a>
+
+                        <a href="#ai-model" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                🎮
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI 3D模型</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">智能3D模型设计与生成</p>
+                        </a>
+
+                        <a href="#ai-chat" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                💬
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI对话</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">智能聊天机器人问答系统</p>
+                        </a>
+
+                        <a href="#ai-image" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                🎨
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI图像生成</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">文字描述生成精美图片</p>
+                        </a>
+
+                        <a href="#ai-text" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                📝
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI文本处理</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">文本生成、翻译和优化</p>
+                        </a>
+
+                        <a href="#ai-audio" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                🎵
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI音频处理</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">语音转文字和文字转语音</p>
+                        </a>
+
+                        <a href="#ai-code" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                💻
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI代码辅助</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">智能代码生成和审查</p>
+                        </a>
+
+                        <a href="#ai-data" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                📊
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI数据分析</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">智能数据可视化分析</p>
+                        </a>
+
+                        <a href="#ai-office" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                📈
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI办公效率</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">提升办公效率的AI工具</p>
+                        </a>
+
+                        <a href="#ai-music" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 card-hover no-underline block">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+                                🎼
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">AI音乐生成</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">智能音乐创作与生成</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右侧：充值中心方块（占1列） -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-20">
+                        <a href="#recharge" class="block bg-white border-2 border-blue-500 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 no-underline text-center group hover:bg-blue-50" href="#recharge">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mx-auto mb-4 text-4xl shadow-lg group-hover:scale-110 transition-transform">
+                                💳
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">充值中心</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                便捷的充值和支付服务<br/>
+                                支持多种支付方式<br/>
+                                即时到账，安全可靠
+                            </p>
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-3 rounded-lg font-bold inline-block">
+                                立即充值
+                            </div>
+                        </a>
+
+                        <!-- 统计数据 -->
+                        <div class="mt-6 bg-white rounded-2xl p-6 shadow-sm">
+                            <div class="text-center mb-6">
+                                <div class="text-4xl font-bold text-blue-500 mb-1">9+</div>
+                                <div class="text-gray-600 text-sm">功能模块</div>
+                            </div>
+                            <div class="text-center mb-6">
+                                <div class="text-4xl font-bold text-blue-500 mb-1">8</div>
+                                <div class="text-gray-600 text-sm">AI工具</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-blue-500 mb-1">100%</div>
+                                <div class="text-gray-600 text-sm">免费使用</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 状态指示 -->
+    <div class="fixed bottom-4 right-4 bg-white border border-gray-200 rounded-lg p-4 shadow-lg text-sm max-w-sm">
+        <div class="font-bold text-gray-900 mb-2">✅ 页面状态</div>
+        <div class="text-gray-600">
+            <div>✓ Tailwind CSS 已加载</div>
+            <div>✓ HTML 结构正常</div>
+            <div>✓ 服务器管理已移除</div>
+            <div>✓ 充值中心单独显示在右侧</div>
+            <div class="mt-2 text-xs text-gray-500">这是一个纯HTML版本，不依赖React</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React 测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div id="test-react" class="p-8 max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold text-blue-600 mb-4">React 加载测试</h1>
+        <div id="status" class="text-lg text-gray-600">正在加载...</div>
+        <div id="error" class="text-red-500 mt-4 hidden"></div>
+    </div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const errorEl = document.getElementById('error');
+
+        try {
+            // 测试 React 是否加载
+            console.log('开始测试 React 加载...');
+
+            // 尝试加载 React 从 CDN
+            const script1 = document.createElement('script');
+            script1.src = 'https://unpkg.com/react@18/umd/react.development.js';
+            script1.crossOrigin = 'anonymous';
+
+            const script2 = document.createElement('script');
+            script2.src = 'https://unpkg.com/react-dom@18/umd/react-dom.development.js';
+            script2.crossOrigin = 'anonymous';
+
+            const script3 = document.createElement('script');
+            script3.src = 'https://unpkg.com/@babel/standalone/babel.min.js';
+
+            let loaded = 0;
+            const checkLoaded = () => {
+                loaded++;
+                if (loaded === 3) {
+                    if (window.React && window.ReactDOM && window.Babel) {
+                        statusEl.innerHTML = '✅ React 和 ReactDOM 加载成功！<br>Babel 也已加载。';
+                        statusEl.className = 'text-lg text-green-600 font-bold';
+                    } else {
+                        throw new Error('React 或 Babel 未正确加载');
+                    }
+                }
+            };
+
+            script1.onload = () => {
+                console.log('React 加载完成');
+                checkLoaded();
+            };
+            script1.onerror = () => {
+                throw new Error('React 加载失败');
+            };
+
+            script2.onload = () => {
+                console.log('ReactDOM 加载完成');
+                checkLoaded();
+            };
+            script2.onerror = () => {
+                throw new Error('ReactDOM 加载失败');
+            };
+
+            script3.onload = () => {
+                console.log('Babel 加载完成');
+                checkLoaded();
+            };
+            script3.onerror = () => {
+                throw new Error('Babel 加载失败');
+            };
+
+            document.body.appendChild(script1);
+            document.body.appendChild(script2);
+            document.body.appendChild(script3);
+
+        } catch (error) {
+            console.error('测试失败:', error);
+            statusEl.className = 'text-lg text-red-600';
+            statusEl.textContent = '❌ 测试失败: ' + error.message;
+            errorEl.textContent = error.stack;
+            errorEl.classList.remove('hidden');
+        }
+    </script>
+
+    <div class="fixed bottom-4 left-4 bg-white border border-gray-200 rounded-lg p-4 shadow-lg text-xs max-w-md">
+        <div class="font-bold mb-2">控制台日志:</div>
+        <div id="console-output" class="text-gray-600 font-mono"></div>
+    </div>
+
+    <script>
+        // 捕获控制台输出
+        const consoleOutput = document.getElementById('console-output');
+        const originalLog = console.log;
+        const originalError = console.error;
+
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            consoleOutput.innerHTML += `<div class="text-green-600">LOG: ${args.join(' ')}</div>`;
+        };
+
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            consoleOutput.innerHTML += `<div class="text-red-600">ERROR: ${args.join(' ')}</div>`;
+        };
+    </script>
+</body>
+</html>
